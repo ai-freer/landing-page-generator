@@ -74,7 +74,8 @@
             right: 0;
             z-index: 1000;
             padding: 20px 0;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: background-color, border-color, box-shadow, padding, backdrop-filter, border-radius;
         }
 
         .navbar.scrolled {
@@ -97,7 +98,8 @@
             color: var(--text-dark);
             text-decoration: none;
             letter-spacing: -0.5px;
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: color;
         }
 
         .navbar-brand span { color: var(--primary-blue); }
@@ -114,7 +116,8 @@
             font-weight: 500;
             color: var(--text-medium);
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: color, opacity;
         }
 
         .navbar-links a:hover { color: var(--primary-blue); }
@@ -128,7 +131,8 @@
             border-radius: 12px;
             background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
             border: none;
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: color, background-color, border-color, box-shadow, transform;
             box-shadow: 0 4px 14px rgba(66, 153, 225, 0.3);
         }
 
@@ -240,7 +244,8 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: color, background-color, border-color, box-shadow, transform;
             box-shadow: var(--shadow-button);
         }
 
@@ -427,7 +432,8 @@
             padding: 32px 24px;
             text-align: center;
             border: 2px solid transparent;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: transform, box-shadow, background-color, border-color;
             cursor: default;
         }
 
@@ -491,7 +497,8 @@
             border-radius: 16px;
             padding: 32px;
             box-shadow: var(--shadow-card);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: transform, box-shadow, background-color, border-color;
             position: relative;
         }
 
@@ -679,7 +686,8 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: color, background-color, border-color, box-shadow, transform;
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
         }
 
@@ -768,7 +776,8 @@
             justify-content: center;
             color: rgba(255, 255, 255, 0.6);
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: color, background-color, border-color, box-shadow, transform;
         }
 
         .footer-social a:hover {
@@ -1061,6 +1070,16 @@
                 box-shadow: 0 4px 14px rgba(66, 153, 225, 0.3);
             }
             .hero-orb { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after {
+                transition: none !important;
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                animation-iteration-count: 1 !important;
+            }
         }
     </style>
     <script>document.documentElement.classList.add('js');</script>
@@ -1401,7 +1420,7 @@
                 if (href === '#') return;
                 e.preventDefault();
                 const target = document.querySelector(href);
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
             });
         });
     </script>

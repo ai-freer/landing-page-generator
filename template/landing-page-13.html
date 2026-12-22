@@ -174,7 +174,8 @@
             top: 0; left: 0; right: 0;
             z-index: 1000;
             padding: 16px 0;
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: background-color, border-color, box-shadow, padding, backdrop-filter, border-radius;
             background: transparent;
         }
 
@@ -244,7 +245,8 @@
             padding: 8px 16px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border);
-            transition: all 0.25s;
+            transition: 0.25s;
+            transition-property: color, background-color, border-color, box-shadow, transform;
         }
 
         .btn-ghost:hover {
@@ -264,7 +266,8 @@
             background: var(--purple);
             border: none;
             cursor: pointer;
-            transition: all 0.25s;
+            transition: 0.25s;
+            transition-property: color, background-color, border-color, box-shadow, transform;
         }
 
         .btn-primary:hover {
@@ -378,7 +381,8 @@
             background: var(--purple);
             border: none;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: 0.3s;
+            transition-property: color, background-color, border-color, box-shadow, transform;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -412,7 +416,8 @@
             padding: 14px 28px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border);
-            transition: all 0.3s;
+            transition: 0.3s;
+            transition-property: color, background-color, border-color, box-shadow, transform;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -498,7 +503,8 @@
             border: 1px solid var(--border);
             background: transparent;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: 0.2s;
+            transition-property: color, border-color, background-color, transform;
             display: flex; align-items: center; gap: 4px;
         }
 
@@ -523,7 +529,8 @@
             padding: 10px 16px;
             border-right: 1px solid var(--border);
             cursor: pointer;
-            transition: all 0.2s;
+            transition: 0.2s;
+            transition-property: color, border-color, background-color, transform;
             display: flex; align-items: center; gap: 6px;
         }
 
@@ -558,7 +565,8 @@
             color: var(--text-dim);
             padding: 5px 14px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: 0.2s;
+            transition-property: color, border-color, background-color, transform;
             display: flex; align-items: center; gap: 8px;
         }
 
@@ -656,7 +664,8 @@
             background: var(--green);
             border: none;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: 0.2s;
+            transition-property: color, background-color, border-color, box-shadow, transform;
             display: flex; align-items: center; gap: 4px;
         }
 
@@ -880,7 +889,8 @@
             padding: 32px 28px;
             position: relative;
             overflow: hidden;
-            transition: all 0.35s ease;
+            transition: 0.35s ease;
+            transition-property: transform, box-shadow, background-color, border-color;
         }
 
         .feature-card::before {
@@ -1262,6 +1272,16 @@
         @media (max-width: 480px) {
             .hero-title { font-size: 28px; }
             .hero-stats { flex-direction: column; gap: 16px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after {
+                transition: none !important;
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                animation-iteration-count: 1 !important;
+            }
         }
     </style>
     <script>document.documentElement.classList.add('js');</script>
@@ -1780,7 +1800,7 @@ nexusai.<span class="fn">configure</span>(
             terminalOutput.innerHTML = `<span class="terminal-prompt">$</span> ${result.command}\n`;
 
             for (const line of result.lines) {
-                await new Promise(r => setTimeout(r, line.delay));
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) await new Promise(r => setTimeout(r, line.delay));
                 if (line.cls) {
                     terminalOutput.innerHTML += `<span class="${line.cls}">${line.text}</span>\n`;
                 } else {
@@ -1797,7 +1817,7 @@ nexusai.<span class="fn">configure</span>(
         runBtn.addEventListener('click', runTerminal);
 
         // Auto-run terminal on page load with delay
-        setTimeout(runTerminal, 2000);
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(runTerminal, 2000);
 
         // ========================================
         // 4. Copy Button
@@ -1900,7 +1920,7 @@ for chunk in stream:
                 if (href === '#') return;
                 e.preventDefault();
                 const t = document.querySelector(href);
-                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (t) t.scrollIntoView({ behavior: 'auto', block: 'start' });
             });
         });
     </script>

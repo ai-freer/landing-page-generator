@@ -196,7 +196,8 @@
             top: 0; left: 0; right: 0;
             z-index: 1000;
             padding: 24px 0;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: background-color, border-color, box-shadow, padding, backdrop-filter, border-radius;
         }
 
         .navbar.scrolled {
@@ -220,7 +221,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: background-color, border-color, box-shadow, padding, backdrop-filter, border-radius;
             border-radius: 0;
         }
 
@@ -260,6 +262,7 @@
 
         /* ===== Hero Section ===== */
         .hero {
+            overflow-x: clip;
             display: flex;
             align-items: center;
             padding: 120px 0 60px;
@@ -338,7 +341,8 @@
             background: linear-gradient(135deg, var(--cyan), var(--magenta));
             border: none;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: color, background-color, border-color, box-shadow, transform;
             box-shadow:
                 0 4px 20px rgba(6, 182, 212, 0.3),
                 0 1px 3px rgba(0, 0, 0, 0.1),
@@ -468,7 +472,8 @@
         .feature-card {
             padding: 40px 32px;
             text-align: left;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: transform, box-shadow, background-color, border-color;
             position: relative;
             overflow: hidden;
         }
@@ -893,6 +898,16 @@
             .hero-title { font-size: 30px; letter-spacing: -1px; }
             .section-title { font-size: 26px; }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after {
+                transition: none !important;
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
     </style>
     <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1125,7 +1140,7 @@
                 if (href === '#') return;
                 e.preventDefault();
                 const t = document.querySelector(href);
-                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (t) t.scrollIntoView({ behavior: 'auto', block: 'start' });
             });
         });
 

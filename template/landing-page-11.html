@@ -159,7 +159,8 @@
             top: 0; left: 0; right: 0;
             z-index: 1000;
             padding: 16px 0;
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: background-color, border-color, box-shadow, padding, backdrop-filter, border-radius;
             background: transparent;
         }
 
@@ -213,7 +214,8 @@
             padding: 10px 24px;
             border-radius: 50px;
             background: var(--gradient-main);
-            transition: all 0.3s;
+            transition: 0.3s;
+            transition-property: color, background-color, border-color, box-shadow, transform;
             box-shadow: 0 0 20px rgba(139,92,246,0.25);
         }
 
@@ -387,7 +389,8 @@
             border-radius: 50px;
             font-size: 13px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: 0.3s;
+            transition-property: color, border-color, background-color, transform;
         }
 
         .chip:hover {
@@ -749,7 +752,8 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            transition: 0.4s cubic-bezier(0.4,0,0.2,1);
+            transition-property: color, background-color, border-color, box-shadow, transform;
             box-shadow: 0 0 30px rgba(139,92,246,0.3);
             position: relative;
             z-index: 1;
@@ -959,6 +963,23 @@
 
         @media (max-width: 480px) {
             .hero-title { font-size: 28px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            .marquee-track {
+                width: auto;
+                flex-wrap: wrap;
+                justify-content: center;
+                row-gap: 1.25rem;
+            }
+            .marquee-item:nth-child(n+9) { display: none; }
+            *, *::before, *::after {
+                transition: none !important;
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                animation-iteration-count: 1 !important;
+            }
         }
     </style>
     <script>document.documentElement.classList.add('js');</script>
@@ -1362,7 +1383,7 @@
         }
 
         async function runDemo() {
-            while (true) {
+            while (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 const { input, response } = prompts[promptIdx];
 
                 // Reset
@@ -1391,7 +1412,13 @@
         }
 
         // Delay start so the page loads first
-        setTimeout(runDemo, 1200);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            inputDisplay.textContent = prompts[0].input;
+            responseText.textContent = prompts[0].response;
+            responseArea.classList.add('show');
+        } else {
+            setTimeout(runDemo, 1200);
+        }
 
         // ========================================
         // 4. Scroll Reveal
@@ -1416,7 +1443,7 @@
                 if (href === '#') return;
                 e.preventDefault();
                 const t = document.querySelector(href);
-                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (t) t.scrollIntoView({ behavior: 'auto', block: 'start' });
             });
         });
 
@@ -1430,6 +1457,11 @@
                 const target = parseInt(el.dataset.target, 10);
                 const suffix = el.dataset.suffix || '';
                 if (!target) return;
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    el.textContent = target.toLocaleString() + suffix;
+                    counterObs.unobserve(el);
+                    return;
+                }
                 const dur = 2000;
                 const start = performance.now();
                 function tick(now) {

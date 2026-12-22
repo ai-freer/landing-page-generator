@@ -133,7 +133,8 @@
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(102, 126, 234, 0.08);
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: background-color, border-color, box-shadow, padding, backdrop-filter, border-radius;
         }
 
         .nav.scrolled {
@@ -189,7 +190,8 @@
             padding: 10px 28px;
             border-radius: var(--radius-full);
             font-weight: 600 !important;
-            transition: all 0.3s ease !important;
+            transition: 0.3s ease !important;
+            transition-property: color, background-color, border-color, box-shadow, transform !important;
             box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
         }
 
@@ -334,7 +336,8 @@
             text-decoration: none;
             border: none;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: color, background-color, border-color, box-shadow, transform;
             box-shadow: 0 6px 24px rgba(102, 126, 234, 0.3);
         }
 
@@ -366,7 +369,8 @@
             text-decoration: none;
             border: 1.5px solid rgba(102, 126, 234, 0.15);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: color, background-color, border-color, box-shadow, transform;
         }
 
         .btn-secondary:hover {
@@ -713,7 +717,8 @@
             border-radius: var(--radius-md);
             padding: 36px 28px;
             box-shadow: var(--shadow-card);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: transform, box-shadow, background-color, border-color;
             position: relative;
             overflow: hidden;
             border: 1px solid rgba(102, 126, 234, 0.05);
@@ -805,7 +810,8 @@
             border-radius: var(--radius-md);
             padding: 36px 30px;
             box-shadow: var(--shadow-card);
-            transition: all 0.4s ease;
+            transition: 0.4s ease;
+            transition-property: transform, box-shadow, background-color, border-color;
             position: relative;
             border: 1px solid rgba(56, 178, 172, 0.06);
         }
@@ -906,7 +912,8 @@
             border-radius: var(--radius-md);
             border: 1px solid rgba(102, 126, 234, 0.08);
             overflow: hidden;
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: background-color, border-color, box-shadow;
         }
 
         .faq-item:hover {
@@ -948,7 +955,8 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: color, border-color, background-color, transform;
         }
 
         .faq-icon svg {
@@ -1145,7 +1153,8 @@
             justify-content: center;
             text-decoration: none;
             color: var(--text-light);
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: color, background-color, border-color, box-shadow, transform;
         }
 
         .footer-social a:hover {
@@ -1408,6 +1417,16 @@
 
             .cta-title {
                 font-size: 28px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after {
+                transition: none !important;
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                animation-iteration-count: 1 !important;
             }
         }
     </style>

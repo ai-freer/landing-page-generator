@@ -1,11 +1,13 @@
-# Landing Page Generator (v2.0.0)
+# Landing Page Generator 2.1.0
 
-从零构建或局部改版高质感产品官网与单页落地页的 Agent Skill。
+用于产品官网和落地页的设计、实现与局部改版。已有项目沿用原技术栈和品牌规范，独立站可直接交付静态文件。
 
-## v2.0 核心变更
+[使用说明](SKILL.md) · [原型索引](references/index.md) · [图片规划](references/image-generation-guide.md) · [协作示例](references/workflows.md)
 
-- **体量减脂 99%**：通过 `.skill-publish-ignore` 排除 225.5 MB 的本地参考素材 `assets-ref/`（源目录完整保留），发布包控制在 ~1 MB；移除旧 `.cursor/rules/`、强制 `config.json` 往返脚本与 `beautifulsoup4` 依赖。
-- **精选 13 套原型标杆**：退役套路化的 `template-01`（渐变紫 Hero + 三卡片）与 `template-05`（深色霓虹紫赛博），保留 `02–04, 06–15` 作为灵活的代码与美学参考原型。
-- **破框创意 + 量化排版 + 像素级验收**：融合“预设平庸方案已被否决”的破框引导、3 字号正文纪律、零眉标/零装饰悬浮胶囊与双视口无头 Chrome 截图验收（复杂背景可联动 `nano-banana-parallax` 的 `check-contrast`）。
+## 2.1 更新
 
-详见 [SKILL.md](SKILL.md)。
+- 字号、字体、眉标和布局按内容与品牌取舍。保留从产品特点寻找独特表达的建议。
+- 13 套原型可分别查看代码与设计说明。示例支持减少动态效果，验收范围随修改内容调整。
+- 局部改版直接修改现有页面。素材选择和生图遵循宿主及用户约定。
+
+开发源中的 `assets-ref/` 与 `assets/` 不随 Skill 发布。如需用于真实站点，请替换原型中的演示文案、链接和素材。

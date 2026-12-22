@@ -105,7 +105,8 @@
             top: 0; left: 0; right: 0;
             z-index: 1000;
             padding: 16px 0;
-            transition: all 0.3s ease;
+            transition: 0.3s ease;
+            transition-property: background-color, border-color, box-shadow, padding, backdrop-filter, border-radius;
         }
 
         .navbar.scrolled {
@@ -162,7 +163,8 @@
             background: var(--white);
             letter-spacing: 2px;
             text-transform: uppercase;
-            transition: all 0.3s;
+            transition: 0.3s;
+            transition-property: color, background-color, border-color, box-shadow, transform;
         }
 
         .navbar-cta:hover {
@@ -459,13 +461,14 @@
         .typo-word:last-child { margin-bottom: 0; }
 
         .typo-display {
-            font-size: clamp(72px, 12vw, 180px);
+            font-size: clamp(32px, 11.5vw, 180px);
             font-weight: 800;
             letter-spacing: -4px;
             line-height: 1;
             color: transparent;
             -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: transform, opacity, color;
             user-select: none;
         }
 
@@ -487,7 +490,8 @@
             margin-top: 16px;
             opacity: 0;
             transform: translateY(10px);
-            transition: all 0.4s ease 0.1s;
+            transition: 0.4s ease 0.1s;
+            transition-property: transform, opacity, color;
         }
 
         .typo-word:hover .typo-desc {
@@ -685,7 +689,8 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             color: var(--faint);
-            transition: all 0.4s;
+            transition: 0.4s;
+            transition-property: color, border-color, background-color, transform;
         }
 
         .feature-icon svg { width: 18px; height: 18px; }
@@ -889,6 +894,7 @@
 
         /* ===== Section 6: CTA ===== */
         .cta-section {
+            overflow-x: clip;
             padding: 160px 0;
             position: relative;
             text-align: center;
@@ -957,7 +963,8 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-property: color, background-color, border-color, box-shadow, transform;
         }
 
         .cta-btn::before {
@@ -1169,6 +1176,18 @@
         @media (max-width: 480px) {
             .hero-title { font-size: 26px; }
             .cta-btn { padding: 16px 32px; font-size: 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after {
+                transition: none !important;
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                animation-iteration-count: 1 !important;
+            }
+            #deviceContainer { transform: none !important; opacity: 1 !important; }
+            .typo-display { transform: none !important; }
         }
     </style>
     <script>document.documentElement.classList.add('js');</script>
@@ -1490,7 +1509,7 @@
                 if (href === '#') return;
                 e.preventDefault();
                 const t = document.querySelector(href);
-                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (t) t.scrollIntoView({ behavior: 'auto', block: 'start' });
             });
         });
 
@@ -1501,7 +1520,7 @@
         let ticking = false;
 
         window.addEventListener('scroll', () => {
-            if (!ticking) {
+            if (!ticking && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 requestAnimationFrame(() => {
                     const scrollY = window.scrollY;
                     const vh = window.innerHeight;
@@ -1522,7 +1541,7 @@
                         const inView = rect.top < vh && rect.bottom > 0;
                         if (inView) {
                             const center = (rect.top + rect.height / 2 - vh / 2) / vh;
-                            const offset = center * (i % 2 === 0 ? -30 : 30);
+                            const offset = window.innerWidth <= 600 ? 0 : center * (i % 2 === 0 ? -30 : 30);
                             el.style.transform = `translateX(${offset}px)`;
                         }
                     });

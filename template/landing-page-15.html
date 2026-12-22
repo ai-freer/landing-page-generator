@@ -716,7 +716,8 @@
             border: 1px solid rgba(184, 168, 138, 0.3);
             position: relative;
             overflow: hidden;
-            transition: all 1.2s var(--ease-luxury);
+            transition: 1.2s var(--ease-luxury);
+            transition-property: border-color, color, letter-spacing;
         }
 
         .concierge-btn::before {
@@ -989,6 +990,29 @@
                 font-size: 12px;
                 letter-spacing: 4px;
             }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after {
+                transition: none !important;
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                animation-iteration-count: 1 !important;
+            }
+
+            .watch-reveal { transform: none !important; opacity: 1 !important; }
+            .gallery-strip { height: auto; }
+            .gallery-sticky { position: relative; height: auto; display: block; padding: 64px 0; }
+            .gallery-header-float { position: static; padding: 0 24px 32px; }
+            .gallery-track {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+                padding: 0 24px;
+                transform: none !important;
+            }
+            .gallery-item { width: 100%; max-width: 100%; }
+            .gallery-progress { display: none; }
         }
     </style>
 </head>
@@ -1274,7 +1298,8 @@
                 if (e.isIntersecting) {
                     const labels = document.querySelectorAll('.craft-label');
                     labels.forEach((label, i) => {
-                        setTimeout(() => label.classList.add('visible'), 400 + i * 500);
+                        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) label.classList.add('visible');
+                        else setTimeout(() => label.classList.add('visible'), 400 + i * 500);
                     });
                     craftObs.unobserve(e.target);
                 }
@@ -1313,7 +1338,7 @@
 
         let galleryTicking = false;
         window.addEventListener('scroll', () => {
-            if (!galleryTicking) {
+            if (!galleryTicking && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 requestAnimationFrame(() => {
                     updateGallery();
                     galleryTicking = false;
@@ -1329,7 +1354,7 @@
         let parallaxTicking = false;
 
         window.addEventListener('scroll', () => {
-            if (!parallaxTicking) {
+            if (!parallaxTicking && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 requestAnimationFrame(() => {
                     const scrollY = window.scrollY;
                     const vh = window.innerHeight;
@@ -1359,7 +1384,7 @@
                 if (href === '#') return;
                 e.preventDefault();
                 const t = document.querySelector(href);
-                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (t) t.scrollIntoView({ behavior: 'auto', block: 'start' });
             });
         });
     </script>
