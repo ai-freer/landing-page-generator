@@ -115,7 +115,7 @@
 按规划清单逐一获取图片（详见下方"Prompt 生成规则"）。获取后将图片保存到 `output/assets/` 目录，按 `{data-slot类型}-{序号}.{ext}` 命名规则存储（如 `hero.png`、`section-1.png`、`step-2.png`、`gallery-3.jpg`）。
 
 #### ⑥ AI 生成 HTML + 后处理注入
-AI 以模板为标杆创作 HTML，图片使用**相对路径** `assets/xxx.png` 引用。将图片路径写入 config 对应字段，然后由 `generate_landing_page.py` 后处理脚本校验 config、注入图片路径到 `data-slot` 标记位、验证 HTML 结构，输出到 `output/index.html`。最终 `output/` 目录即为用户可下载的完整网站包。
+AI 直接创作或局部修改 HTML，图片统一使用**相对路径** `assets/xxx.png` 引用，交付前用无头 Chrome 检视桌面与移动视图，确认路径无断链、比例无拉伸变形。最终目录即可直接打开预览或静态部署。
 
 ---
 
