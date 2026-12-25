@@ -11,3 +11,7 @@
 - 局部改版直接修改现有页面。素材选择和生图遵循宿主及用户约定。
 
 开发源中的 `assets-ref/` 与 `assets/` 不随 Skill 发布。如需用于真实站点，请替换原型中的演示文案、链接和素材。
+
+## 许可证
+
+本仓库采用 MITNC-1.0（MIT + NO CLAUDE License，`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）。完整条款见 [LICENSE](LICENSE)，规范文本见 [the-shop/mitnc v1.0](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)。
